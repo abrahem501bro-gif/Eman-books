@@ -3,48 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة إيمان للكتب الرقمية</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>منصة إيمان الرقمية للكتب</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* تحسينات تصميمية فورية للواجهة */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7fafc;
+            margin: 0;
+            padding: 0;
+            color: #2d3748;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #2b6cb0 0%, #2c5282 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .hero-section h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .hero-section p { font-size: 1.2rem; opacity: 0.9; }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #2b6cb0;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .loading-text {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #718096;
+            grid-column: 1 / -1;
+            padding: 40px 0;
+        }
+        /* تصميم ذيل الصفحة (حقوق المطور) */
+        footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 0.95rem;
+            border-top: 4px solid #2b6cb0;
+        }
+        footer .developer-name {
+            color: #63b3ed;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="logo"><i class="fas fa-book-open"></i> مكتبة إيمان</div>
-        <nav class="nav-links">
-            <a href="index.html" class="active">الرئيسية</a>
-            <a href="#categories">التصنيفات</a>
-            <a href="#" id="favorites-link">المفضلة</a>
-            <a href="dashboard.html" class="admin-btn">لوحة الإدارة</a>
-        </nav>
-        <div class="auth-section">
-            <button id="login-btn" class="btn-primary">تسجيل الدخول</button>
+    <header class="hero-section">
+        <h1>📚 مكتبة منصة إيمان</h1>
+        <p>اكتشف عالمك القادم بين صفحات الكتب والروايات بصيغ رقمية مرنة</p>
+        <div style="margin-top: 20px;">
+            <a href="dashboard.html" style="color: #63b3ed; text-decoration: none; font-weight: bold;"><i class="fas fa-user-shield"></i> لوحة الإدارة</a>
         </div>
     </header>
 
-    <section class="hero-section">
-        <div class="hero-content">
-            <h1>اكتشف عالمك القادم بين صفحات كتاب 📖</h1>
-            <p>منصتك الحرة لقراءة وتحميل الكتب والروايات بصيغتي PDF و EPUB</p>
-            
-            <div class="search-container">
-                <input type="text" id="search-input" placeholder="ابحث عن كتاب، مؤلف، أو تصنيف محدد...">
-                <button id="search-btn"><i class="fas fa-search"></i></button>
-                <div id="search-suggestions" class="suggestions-box"></div>
-            </div>
+    <main class="main-container">
+        <h2 class="section-title"><i class="fas fa-clock"></i> أحدث الكتب المضافة</h2>
+        
+        <div id="latest-books" class="books-grid">
+            <p class="loading-text">⏳ جاري الاتصال بالسيرفر وتحميل الكتب الحالية...</p>
         </div>
-    </section>
-
-    <main class="container">
-        <section class="books-section">
-            <div class="section-header">
-                <h2><i class="fas fa-clock"></i> أحدث الكتب المضافة</h2>
-            </div>
-            <div class="books-grid" id="latest-books">
-                <p class="loading-text">جاري تحميل الكتب من السيرفر...</p>
-            </div>
-        </section>
     </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 | تم التطوير وبرمجة المنظومة بواسطة المطور <span class="developer-name">إبراهيم العنزى (Al-Shenwan)</span></p>
+    </footer>
 
     <script type="module">
         import { db } from "./js/firebase-config.js";
@@ -60,7 +104,7 @@
                 if (latestBooksGrid) latestBooksGrid.innerHTML = "";
 
                 if (querySnapshot.empty) {
-                    latestBooksGrid.innerHTML = <p class="loading-text">لا توجد كتب مرفوعة حالياً. توجه للوحة الإدارة وأضف كتابك الأول! 📚</p>;
+                    latestBooksGrid.innerHTML = `<p class="loading-text">لا توجد كتب مرفوعة حالياً في قاعدة البيانات. تفضل بزيارة لوحة التحكم لإضافة أول كتاب! 📚</p>`;
                     return;
                 }
 
@@ -70,23 +114,28 @@
 
                     const bookCard = document.createElement("div");
                     bookCard.className = "book-card";
+                    bookCard.style = "background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; border: 1px solid #e2e8f0;";
+                    
                     bookCard.innerHTML = `
-                        <div class="book-cover-wrapper">
-                            <img src="${bookData.coverUrl}" alt="${bookData.title}" class="book-img">
+                        <div style="width: 100%; height: 280px; background-color: #edf2f7;">
+                            <img src="${bookData.coverUrl}" alt="${bookData.title}" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
-                        <div class="book-info">
-                            <h3 class="book-title-text">${bookData.title}</h3>
-                            <p class="book-author-text">👤 ${bookData.author}</p>
-                            <span class="book-tag">${bookData.category}</span>
-                            <a href="book.html?id=${bookId}" class="btn-view">تصفح الكتاب</a>
-                        </div>;`
+                        <div style="padding: 15px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1;">
+                            <h3 style="margin: 0; font-size: 1.1rem; color: #2d3748;">${bookData.title}</h3>
+                            <p style="margin: 0; font-size: 0.9rem; color: #4a5568;">👤 ${bookData.author}</p>
+                            <span style="background: #ebf8ff; color: #2b6cb0; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; align-self: flex-start;">${bookData.category}</span>
+                            <a href="book.html?id=${bookId}" style="display: block; text-align: center; background: #2b6cb0; color: white; text-decoration: none; padding: 8px; border-radius: 6px; margin-top: auto; font-size: 0.9rem; transition: 0.2s;">تصفح الكتاب <i class="fas fa-arrow-left" style="font-size: 0.8rem;"></i></a>
+                        </div>
+                    `;
                     latestBooksGrid.appendChild(bookCard);
                 });
             } catch (error) {
                 console.error(error);
-                if (latestBooksGrid) latestBooksGrid.innerHTML = <p class="loading-text" style="color: red;">❌ فشل جلب الكتب من السيرفر.</p>;
+                if (latestBooksGrid) latestBooksGrid.innerHTML = `<p class="loading-text" style="color: red;">❌ فشل جلب الكتب. تأكد من ضبط إعدادات الـ Rules في Firebase لـ public.</p>`;
             }
         }
 
         document.addEventListener("DOMContentLoaded", loadBooksFromServer);
     </script>
+</body>
+</html>
