@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - إضافة كتاب جديد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تنسيقات إضافية خاصة بنموذج الإضافة فقط */
+        .admin-container { max-width: 700px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+        .form-group label { font-weight: 600; margin-bottom: 8px; color: #4a5568; }
+        .form-group input, .form-group select, .form-group textarea { padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 16px; outline: none; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #2b6cb0; }
+        .progress-bar { width: 100%; background-color: #e2e8f0; border-radius: 4px; margin-top: 10px; display: none; }
+        .progress { width: 0%; height: 10px; background-color: #48bb78; border-radius: 4px; transition: width 0.3s; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fas fa-cogs"></i> لوحة الإدارة</div>
+        <nav class="nav-links">
+            <a href="index.html">العودة للموقع الرئيسي</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+        <h2><i class="fas fa-plus-circle"></i> إضافة كتاب جديد للمنصة</h2>
+        <p style="color: #718096; margin-bottom: 25px;">امْلأ البيانات أدناه لرفع الكتاب مباشرة إلى قاعدة بيانات السيرفر.</p>
+
+        <form id="add-book-form">
+            <div class="form-group">
+                <label for="book-title">عنوان الكتاب:</label>
+                <input type="text" id="book-title" placeholder="مثال: عبقرية عمر" required>
+            </div>
+
+            <div class="form-group">
+                <label for="book-author">اسم المؤلف:</label>
+                <input type="text" id="book-author" placeholder="مثال: عباس محمود العقاد" required>
+            </div>
+
+            <div class="form-group">
+                <label for="book-category">تصنيف الكتاب:</label>
+                <select id="book-category" required>
+                    <option value="">اختر التصنيف...</option>
+                    <option value="روايات وأدب">روايات وأدب</option>
+                    <option value="تاريخ وجغرافيا">تاريخ وجغرافيا</option>
+                    <option value="برمجة وتقنية">برمجة وتقنية</option>
+                    <option value="تطوير ذات وعلم نفس">تطوير ذات وعلم نفس</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="book-desc">وصف نبذة عن الكتاب:</label>
+                <textarea id="book-desc" rows="4" placeholder="اكتب وصفاً مختصراً يشجع على قراءة الكتاب..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="book-cover">غلاف الكتاب (صورة JPG أو PNG):</label>
+                <input type="file" id="book-cover" accept="image/*" required>
+                <div class="progress-bar" id="cover-progress-bar"><div class="progress" id="cover-progress"></div></div>
+            </div>
+
+            <div class="form-group">
+                <label for="book-file">ملف الكتاب الإلكتروني (PDF):</label>
+                <input type="file" id="book-file" accept=".pdf" required>
+                <div class="progress-bar" id="file-progress-bar"><div class="progress" id="file-progress"></div></div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-size: 18px;">
+                <i class="fas fa-cloud-upload-alt"></i> نشر الكتاب في الموقع الآن
+            </button>
+        </form>
+
+        <div id="status-message" style="margin-top: 20px; text-align: center; font-weight: bold;"></div>
+    </main>
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

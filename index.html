@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة إيمان للكتب الرقمية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fas fa-book-open"></i> مكتبة إيمان</div>
+        <nav class="nav-links">
+            <a href="index.html" class="active">الرئيسية</a>
+            <a href="#categories">التصنيفات</a>
+            <a href="#" id="favorites-link">المفضلة</a>
+            <a href="dashboard.html" class="admin-btn">لوحة الإدارة</a>
+        </nav>
+        <div class="auth-section">
+            <button id="login-btn" class="btn-primary">تسجيل الدخول</button>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>اكتشف عالمك القادم بين صفحات كتاب 📖</h1>
+            <p>منصتك الحرة لقراءة وتحميل الكتب والروايات بصيغتي PDF و EPUB</p>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="ابحث عن كتاب، مؤلف، أو تصنيف محدد...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <div id="search-suggestions" class="suggestions-box"></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="books-section">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> أحدث الكتب المضافة</h2>
+            </div>
+            <div class="books-grid" id="latest-books">
+                <p class="loading-text">جاري تحميل الكتب من السيرفر...</p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { db } from "./js/firebase-config.js";
+        import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const latestBooksGrid = document.getElementById("latest-books");
+
+        async function loadBooksFromServer() {
+            try {
+                const booksQuery = query(collection(db, "books"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(booksQuery);
+
+                if (latestBooksGrid) latestBooksGrid.innerHTML = "";
+
+                if (querySnapshot.empty) {
+                    latestBooksGrid.innerHTML = <p class="loading-text">لا توجد كتب مرفوعة حالياً. توجه للوحة الإدارة وأضف كتابك الأول! 📚</p>;
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const bookData = doc.data();
+                    const bookId = doc.id;
+
+                    const bookCard = document.createElement("div");
+                    bookCard.className = "book-card";
+                    bookCard.innerHTML = `
+                        <div class="book-cover-wrapper">
+                            <img src="${bookData.coverUrl}" alt="${bookData.title}" class="book-img">
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title-text">${bookData.title}</h3>
+                            <p class="book-author-text">👤 ${bookData.author}</p>
+                            <span class="book-tag">${bookData.category}</span>
+                            <a href="book.html?id=${bookId}" class="btn-view">تصفح الكتاب</a>
+                        </div>;`
+                    latestBooksGrid.appendChild(bookCard);
+                });
+            } catch (error) {
+                console.error(error);
+                if (latestBooksGrid) latestBooksGrid.innerHTML = <p class="loading-text" style="color: red;">❌ فشل جلب الكتب من السيرفر.</p>;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadBooksFromServer);
+    </script>
