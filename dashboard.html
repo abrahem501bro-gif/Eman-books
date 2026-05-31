@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم | منصة إيمان</title>
+    <title>لوحة التحكم المحمية | منصة إيمان</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
@@ -13,58 +13,59 @@
         .dashboard-box { display: none; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 600px; width: 100%; margin: 20px; }
         .form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 5px; }
         .form-group input, .form-group textarea { padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 1rem; }
-        .btn-submit { background: #2b6cb0; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
-        .btn-logout { background: #e53e3e; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; float: left; }
+        .btn-submit { background: #2b6cb0; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; }
+        .btn-logout { background: #e53e3e; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; float: left; font-weight: bold; }
+        .error-msg { color: #e53e3e; font-weight: bold; margin-top: 15px; display: none; }
     </style>
 </head>
 <body>
 
     <div id="auth-screen" class="auth-container">
-        <i class="fas fa-user-shield style" style="font-size: 3.5rem; color: #2b6cb0; margin-bottom: 20px;"></i>
-        <h2>منطقة محظورة</h2>
-        <p style="color: #718096; margin-bottom: 30px;">يرجى تسجيل الدخول بحساب جوجل المعتمد للوصول إلى لوحة الإدارة.</p>
-        <button id="btn-login" class="btn-google"><i class="fab fa-google"></i> الدخول بواسطة جوجل</button>
+        <i class="fas fa-lock-open" style="font-size: 3.5rem; color: #2b6cb0; margin-bottom: 20px;"></i>
+        <h2>منطقة محظورة للأدمن</h2>
+        <p style="color: #718096; margin-bottom: 30px;">يرجى تسجيل الدخول بحساب المطور المعتمد للوصول إلى لوحة رفع الكتب.</p>
+        <button id="btn-login" class="btn-google"><i class="fab fa-google"></i> الدخول بواسطة حساب Google</button>
+        <p id="auth-error" class="error-msg">❌ عذراً، هذا الحساب غير مصرح له بدخول لوحة التحكم!</p>
     </div>
 
     <div id="dashboard-screen" class="dashboard-box">
         <button id="btn-logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> خروج</button>
-        <h2 style="color: #2b6cb0; margin-bottom: 20px;"><i class="fas fa-sliders-h"></i> لوحة إدارة الكتب</h2>
+        <h2 style="color: #2b6cb0; margin-bottom: 20px;"><i class="fas fa-sliders-h"></i> لوحة إدارة الكتب المعتمدة</h2>
         <p id="user-info" style="font-weight: bold; color: #4a5568;"></p>
         <hr style="border: 0; border-top: 1px solid #e2e8f0; margin-bottom: 20px;">
 
         <form id="add-book-form">
             <div class="form-group">
                 <label>عنوان الكتاب:</label>
-                <input type="text" id="book-title" required placeholder="مثال: مقدمة ابن خلدون">
+                <input type="text" id="book-title" required placeholder="مثال: ديوان محمد بن فطيس">
             </div>
             <div class="form-group">
                 <label>اسم الكاتب:</label>
-                <input type="text" id="book-author" required placeholder="مثال: ابن خلدون">
+                <input type="text" id="book-author" required placeholder="مثال: محمد بن فطيس">
             </div>
             <div class="form-group">
                 <label>التصنيف:</label>
-                <input type="text" id="book-category" required placeholder="مثال: تاريخ، روايات، علم نفس">
+                <input type="text" id="book-category" required placeholder="مثال: شعر نباتي، روايات، تاريخ">
             </div>
             <div class="form-group">
-                <label>وصف قصير للكتاب:</label>
-                <textarea id="book-desc" rows="4" required placeholder="اكتب نبذة مختصرة عن محتوى الكتاب..."></textarea>
+                <label>نبذة عن الكتاب:</label>
+                <textarea id="book-desc" rows="4" required placeholder="اكتب وصفاً أو نبذة عن محتوى الكتاب..."></textarea>
             </div>
             <div class="form-group">
-                <label><i class="far fa-image"></i> صورة الغلاف:</label>
+                <label><i class="far fa-image"></i> صورة الغلاف الحقيقية:</label>
                 <input type="file" id="book-cover" accept="image/*" required>
             </div>
             <div class="form-group">
-                <label><i class="far fa-file-pdf"></i> ملف الكتاب (PDF):</label>
+                <label><i class="far fa-file-pdf"></i> ملف الكتاب الرقمي (PDF):</label>
                 <input type="file" id="book-file" accept=".pdf" required>
             </div>
-            <button type="submit" class="btn-submit">نشر الكتاب في المكتبة <i class="fas fa-paper-plane"></i></button>
+            <button type="submit" class="btn-submit">نشر وتثبيت الكتاب في الواجهة <i class="fas fa-upload"></i></button>
         </form>
         <p id="status-message" style="text-align: center; font-weight: bold; margin-top: 15px;"></p>
     </div>
 
     <script type="module">
         import { db, storage } from "./js/firebase-config.js";
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
@@ -77,38 +78,47 @@
         const btnLogin = document.getElementById("btn-login");
         const btnLogout = document.getElementById("btn-logout");
         const userInfo = document.getElementById("user-info");
+        const authError = document.getElementById("auth-error");
 
-        // قائمة الإيميلات المصرح لها بالدخول كأدمن (ضع إيميلك هنا لحماية اللوحة)
-        const allowedEmails = ["اكتب_ايميلك_هنا@gmail.com"]; 
+        // الإيميل الوحيد المسموح له بالتحكم والرفع في السيرفر
+        const adminEmail = "abrahem501bro@gmail.com"; 
 
-        // 1. مراقبة حالة المستخدم (مسجل دخول أم لا)
+        // مراقبة حالة الجلسة والأمان
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // تود إتاحتها لكل من سجل بجوجل، احذف شرط الـ allowedEmails. حالياً يرحب بكل مسجل:
-                authScreen.style.display = "none";
-                dashboardScreen.style.display = "block";
-                userInfo.innerText = `👋 مرحباً بك: ${user.displayName} (${user.email})`;
+                if (user.email.toLowerCase() === adminEmail.toLowerCase()) {
+                    // إذا كان الحساب هو حساب إبراهيم، تفتح اللوحة فوراً
+                    authScreen.style.display = "none";
+                    dashboardScreen.style.display = "block";
+                    authError.style.display = "none";
+                    userInfo.innerText = `👑 المطور المتصل: إبراهيم الشنوان (${user.email})`;
+                } else {
+                    // إذا سجل شخص آخر بإيميل مختلف، يطرد ويسجل خروج تلقائي
+                    authError.style.display = "block";
+                    signOut(auth);
+                }
             } else {
                 authScreen.style.display = "block";
                 dashboardScreen.style.display = "none";
             }
         });
 
-        // 2. تفعيل زر تسجيل الدخول المنبثق لجوجل
+        // تشغيل نافذة تسجيل الدخول المنبثقة لجوجل
         btnLogin.addEventListener("click", async () => {
             try {
+                authError.style.display = "none";
                 await signInWithPopup(auth, provider);
             } catch (error) {
-                alert("حدث خطأ أثناء تسجيل الدخول: " + error.message);
+                alert("خطأ في الاتصال بجوجل: " + error.message);
             }
         });
 
-        // 3. زر تسجيل الخروج
+        // تسجيل الخروج
         btnLogout.addEventListener("click", () => {
             signOut(auth);
         });
 
-        // 4. منطق رفع الكتاب المعتمد
+        // نظام الرفع إلى الـ Firebase
         const addBookForm = document.getElementById("add-book-form");
         const statusMessage = document.getElementById("status-message");
 
@@ -123,7 +133,7 @@
 
             try {
                 statusMessage.style.color = "#2b6cb0";
-                statusMessage.innerText = "⏳ جاري رفع الملفات وبيانات الكتاب...";
+                statusMessage.innerText = "⏳ جاري تشفير ورفع الملفات إلى Firebase Cloud Storage...";
 
                 const coverRef = ref(storage, `covers/${Date.now()}_${coverFile.name}`);
                 const coverSnapshot = await uploadBytes(coverRef, coverFile);
@@ -139,12 +149,12 @@
                 });
 
                 statusMessage.style.color = "green";
-                statusMessage.innerText = "🎉 تم نشر الكتاب بنجاح!";
+                statusMessage.innerText = "🎉 كفووو يا إبراهيم، تم نشر الكتاب بنجاح في الواجهة!";
                 addBookForm.reset();
             } catch (error) {
                 console.error(error);
                 statusMessage.style.color = "red";
-                statusMessage.innerText = "❌ فشل الرفع، يرجى التحقق من الصلاحيات.";
+                statusMessage.innerText = "❌ فشل الرفع. تأكد من تفعيل الـ Authentication وقواعد الـ Rules في الفايربيز.";
             }
         });
     </script>
